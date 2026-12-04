@@ -89,6 +89,15 @@ jobs:
         run: pip install -U deployv vxci
       - name: Install apt dependencies
         run: sudo apt update && sudo apt install -y dos2unix
+      - name: "DUMMY: install vxci from its branch"
+        env:
+          PRIVATE_DEPLOY_KEY: ${{ secrets.PRIVATE_DEPLOY_KEY }}
+        run: |
+          source variables.sh
+          vxci check_keys
+          pip install "git+ssh://git@git.vauxoo.com/devops-dev/vxci.git@keep_local_image_without_push-luisg"
+          # The build must not find the key, to prove it doesn't need it
+          rm -f ~/.ssh/id_rsa
       - name: Install OrchestSH
         env:
           ORCHESTSH_PREFIX: /home/runner/.local/bin
